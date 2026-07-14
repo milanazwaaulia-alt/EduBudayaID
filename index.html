@@ -563,7 +563,6 @@
                     <div class="row g-4" id="container-agama"></div>
                 </div>
             </div>
-            
             <div class="text-center mt-5">
                 <button class="btn btn-emas-custom btn-lg" onclick="startQuiz()">
                     Sudah Paham? Coba Main Game <i class="fas fa-play ms-2"></i>
@@ -599,6 +598,11 @@
                                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                                     <span class="visually-hidden">Next</span>
                                 </button>
+                            </div>
+                        </div>
+                        <!-- Tambahan Credit Gambar -->
+                            <div class="mt-2 text">
+                                <span class="text-muted fst-italic" id="detailCredit"><i class="fas fa-camera"></i> Sumber: </span>
                             </div>
                         </div>
                         <div class="col-lg-5">
@@ -779,44 +783,112 @@
         // Suara saat berhasil menyelesaikan game (Skor Akhir)
         const sfxWin = new Audio('https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3');
 
-        // --- DATA MATERI ---
+        // Data Materi Budaya & PKN
         const dataMateri = {
             rumahAdat: [
-                { nama: "Rumah Gadang", asal: "Sumatera Barat", desc: "Rumah Gadang merupakan rumah adat khas suku Minangkabau yang berasal dari Provinsi Sumatera Barat. Kata Gadang dalam bahasa Minang berarti besar, sehingga Rumah Gadang dapat diartikan sebagai rumah besar. Ciri paling khas dari rumah ini adalah bentuk atapnya yang melengkung dan runcing ke atas menyerupai tanduk kerbau, yang dalam bahasa Minang disebut Gonjong. Bentuk atap ini terinspirasi dari legenda Minangkabau tentang adu kerbau yang memenangkan pertempuran untuk rakyat Minang.Rumah Gadang dibangun di atas tiang-tiang kayu yang tinggi dan kokoh. Badan rumah dibuat menyempit di bagian tengah dan melebar di bagian atas, menyerupai trapesium terbalik. Dinding rumah dihiasi dengan ukiran-ukiran indah berwarna hitam, merah, dan kuning yang memiliki makna filosofis mendalam mengenai kehidupan masyarakat Minang. Setiap motif ukiran diambil dari alam sekitar seperti daun, bunga, dan binatang.Dalam tradisi Minangkabau yang menganut sistem matrilineal (garis keturunan ibu), Rumah Gadang menjadi tempat tinggal keluarga besar yang dipimpin oleh perempuan tertua. Rumah ini bukan sekadar tempat tinggal biasa, melainkan pusat kehidupan sosial, budaya, dan adat istiadat masyarakat Minangkabau.", images: ["rumah gadang 2.png", "rumah gadang asli.png"] },
-                { nama: "Joglo", asal: "Jawa Tengah", desc: "Rumah Joglo adalah rumah adat yang berasal dari Pulau Jawa, khususnya daerah Jawa Tengah dan Jawa Timur. Nama Joglo berasal dari kata Tajug dan Loro yang berarti dua tajug yang digabungkan. Ciri utama Rumah Joglo adalah bentuk atapnya yang bertingkat-tingkat dan meruncing ke atas seperti gunung, disangga oleh empat tiang utama yang disebut Soko Guru.Keempat tiang Soko Guru ini merupakan simbol yang sangat sakral bagi masyarakat Jawa, mewakili empat penjuru mata angin dan empat sifat manusia yang harus dimiliki yaitu berani, jujur, sabar, dan bijaksana. Atap Rumah Joglo terdiri dari beberapa lapisan yang semakin ke atas semakin mengecil, memberikan kesan megah dan berwibawa", images: ["rumah joglo.png", "joglo real.png"] },
-                { nama: "Rumah Julang Ngapak", asal: "Jawa Barat (Sunda)", desc: "Rumah Julang Ngapak adalah rumah adat khas masyarakat Sunda yang berasal dari Jawa Barat. Nama Julang Ngapak dalam bahasa Sunda berarti burung julang yang sedang mengepakkan sayapnya, yang menggambarkan bentuk atap rumah ini yang melebar ke kiri dan kanan menyerupai sayap burung yang sedang dikembangkan. Burung julang sendiri merupakan jenis burung rangkong yang dianggap memiliki makna spiritual bagi masyarakat Sunda.Atap Rumah Julang Ngapak memiliki kemiringan yang landai dan melebar di kedua sisi, sehingga tampak seperti sayap yang terbuka lebar. Bentuk atap ini tidak hanya estetis tetapi juga fungsional, karena bidang atap yang lebar mampu melindungi dinding dan pondasi rumah dari hujan lebat yang sering turun di wilayah Jawa Barat. Konstruksi bangunannya menggunakan bahan-bahan alami seperti bambu, kayu, dan ijuk yang mudah didapatkan di lingkungan sekitar", images: ["rumah julang ngapak.png", "julang ngapak real.png"] },
-                { nama: "Honai", asal: "Papua", desc: "Rumah ini memiliki bentuk yang sangat unik dan berbeda dari rumah adat daerah lain di Indonesia, yaitu berbentuk bulat seperti jamur dengan atap berbentuk setengah lingkaran yang terbuat dari jerami atau ilalang kering. Bentuk bulat ini bukan tanpa alasan, melainkan dirancang khusus untuk menghadapi kondisi alam Papua yang berada di dataran tinggi dengan suhu yang sangat dingin. Dinding Honai dibuat dari kayu yang disusun rapat tanpa jendela, dan pintunya sangat rendah sehingga orang dewasa harus membungkuk untuk masuk. Desain ini disengaja untuk menjaga kehangatan di dalam rumah dari udara dingin pegunungan Papua yang dapat mencapai 10 derajat Celsius pada malam hari. Di dalam Honai tidak ada sekat-sekat ruangan, semuanya menyatu dalam satu ruang bundar yang hangat", images: ["rumah honai.png", "honai real.png"] },
-                { nama: "Tongkonan", asal: "Sulawesi Selatan", desc: "Rumah Tongkonan adalah rumah adat masyarakat Toraja yang berasal dari Provinsi Sulawesi Selatan. Kata Tongkonan berasal dari bahasa Toraja Tongkon yang berarti duduk bersama, mencerminkan fungsi rumah ini sebagai tempat berkumpulnya seluruh anggota keluarga besar (clan). Rumah Tongkonan bukan sekadar tempat tinggal biasa, melainkan merupakan pusat identitas, status sosial, dan kehidupan spiritual masyarakat Toraja. Ciri paling mencolok dari Rumah Tongkonan adalah bentuk atapnya yang sangat besar dan melengkung tinggi ke depan dan ke belakang menyerupai perahu terbalik. Atap ini diyakini memiliki makna simbolis yang menghubungkan masyarakat Toraja dengan leluhur mereka yang diceritakan datang dari arah utara menggunakan perahu. Atap tersebut ditopang oleh konstruksi kayu yang kuat dan dihiasi dengan tanduk-tanduk kerbau yang disusun bertumpuk sebagai simbol status dan kemakmuran keluarga", images: ["rumah tongkonan.png", "tongkonan real.png"] }
+                { nama: "Rumah Gadang",
+                  sumber: "Credit Gambar by Firda Ely dan Dede Dian", 
+                  asal: "Sumatera Barat", 
+                  desc: "Rumah Gadang merupakan rumah adat khas suku Minangkabau yang berasal dari Provinsi Sumatera Barat. Kata Gadang dalam bahasa Minang berarti besar, sehingga Rumah Gadang dapat diartikan sebagai rumah besar. Ciri paling khas dari rumah ini adalah bentuk atapnya yang melengkung dan runcing ke atas menyerupai tanduk kerbau, yang dalam bahasa Minang disebut Gonjong. Bentuk atap ini terinspirasi dari legenda Minangkabau tentang adu kerbau yang memenangkan pertempuran untuk rakyat Minang.Rumah Gadang dibangun di atas tiang-tiang kayu yang tinggi dan kokoh. Badan rumah dibuat menyempit di bagian tengah dan melebar di bagian atas, menyerupai trapesium terbalik. Dinding rumah dihiasi dengan ukiran-ukiran indah berwarna hitam, merah, dan kuning yang memiliki makna filosofis mendalam mengenai kehidupan masyarakat Minang. Setiap motif ukiran diambil dari alam sekitar seperti daun, bunga, dan binatang.Dalam tradisi Minangkabau yang menganut sistem matrilineal (garis keturunan ibu), Rumah Gadang menjadi tempat tinggal keluarga besar yang dipimpin oleh perempuan tertua. Rumah ini bukan sekadar tempat tinggal biasa, melainkan pusat kehidupan sosial, budaya, dan adat istiadat masyarakat Minangkabau.", 
+                  images: ["rumah gadang 2.png", "rumah gadang asli.png"]
+                },
+                { nama: "Joglo",
+                  sumber: "Credit Gambar by Dona Nurcahyo dan E.S Nugraha", 
+                  asal: "Jawa Tengah", 
+                  desc: "Rumah Joglo adalah rumah adat yang berasal dari Pulau Jawa, khususnya daerah Jawa Tengah dan Jawa Timur. Nama Joglo berasal dari kata Tajug dan Loro yang berarti dua tajug yang digabungkan. Ciri utama Rumah Joglo adalah bentuk atapnya yang bertingkat-tingkat dan meruncing ke atas seperti gunung, disangga oleh empat tiang utama yang disebut Soko Guru.Keempat tiang Soko Guru ini merupakan simbol yang sangat sakral bagi masyarakat Jawa, mewakili empat penjuru mata angin dan empat sifat manusia yang harus dimiliki yaitu berani, jujur, sabar, dan bijaksana. Atap Rumah Joglo terdiri dari beberapa lapisan yang semakin ke atas semakin mengecil, memberikan kesan megah dan berwibawa", 
+                  images: ["rumah joglo.png", "joglo real.png"] 
+                },
+                { nama: "Rumah Julang Ngapak", 
+                  sumber: "Credit Gambar by Asyaaf Ahmadi dan Tim Wikipedia",
+                  asal: "Jawa Barat (Sunda)", 
+                  desc: "Rumah Julang Ngapak adalah rumah adat khas masyarakat Sunda yang berasal dari Jawa Barat. Nama Julang Ngapak dalam bahasa Sunda berarti burung julang yang sedang mengepakkan sayapnya, yang menggambarkan bentuk atap rumah ini yang melebar ke kiri dan kanan menyerupai sayap burung yang sedang dikembangkan. Burung julang sendiri merupakan jenis burung rangkong yang dianggap memiliki makna spiritual bagi masyarakat Sunda.Atap Rumah Julang Ngapak memiliki kemiringan yang landai dan melebar di kedua sisi, sehingga tampak seperti sayap yang terbuka lebar. Bentuk atap ini tidak hanya estetis tetapi juga fungsional, karena bidang atap yang lebar mampu melindungi dinding dan pondasi rumah dari hujan lebat yang sering turun di wilayah Jawa Barat. Konstruksi bangunannya menggunakan bahan-bahan alami seperti bambu, kayu, dan ijuk yang mudah didapatkan di lingkungan sekitar", 
+                  images: ["rumah julang ngapak.png", "julang ngapak real.png"] 
+                },
+                { nama: "Honai",
+                  sumber: "Credit Gambar by Bintaro dan Tim JNEWS",
+                  asal: "Papua", 
+                  desc: "Rumah ini memiliki bentuk yang sangat unik dan berbeda dari rumah adat daerah lain di Indonesia, yaitu berbentuk bulat seperti jamur dengan atap berbentuk setengah lingkaran yang terbuat dari jerami atau ilalang kering. Bentuk bulat ini bukan tanpa alasan, melainkan dirancang khusus untuk menghadapi kondisi alam Papua yang berada di dataran tinggi dengan suhu yang sangat dingin. Dinding Honai dibuat dari kayu yang disusun rapat tanpa jendela, dan pintunya sangat rendah sehingga orang dewasa harus membungkuk untuk masuk. Desain ini disengaja untuk menjaga kehangatan di dalam rumah dari udara dingin pegunungan Papua yang dapat mencapai 10 derajat Celsius pada malam hari. Di dalam Honai tidak ada sekat-sekat ruangan, semuanya menyatu dalam satu ruang bundar yang hangat", 
+                  images: ["rumah honai.png", "honai real.png"] 
+                },
+                { nama: "Tongkonan", 
+                  sumber: "Credit Gambar by Damaz dan Tim Traveloka",
+                  asal: "Sulawesi Selatan", 
+                  desc: "Rumah Tongkonan adalah rumah adat masyarakat Toraja yang berasal dari Provinsi Sulawesi Selatan. Kata Tongkonan berasal dari bahasa Toraja Tongkon yang berarti duduk bersama, mencerminkan fungsi rumah ini sebagai tempat berkumpulnya seluruh anggota keluarga besar (clan). Rumah Tongkonan bukan sekadar tempat tinggal biasa, melainkan merupakan pusat identitas, status sosial, dan kehidupan spiritual masyarakat Toraja. Ciri paling mencolok dari Rumah Tongkonan adalah bentuk atapnya yang sangat besar dan melengkung tinggi ke depan dan ke belakang menyerupai perahu terbalik. Atap ini diyakini memiliki makna simbolis yang menghubungkan masyarakat Toraja dengan leluhur mereka yang diceritakan datang dari arah utara menggunakan perahu. Atap tersebut ditopang oleh konstruksi kayu yang kuat dan dihiasi dengan tanduk-tanduk kerbau yang disusun bertumpuk sebagai simbol status dan kemakmuran keluarga", 
+                  images: ["rumah tongkonan.png", "tongkonan real.png"] 
+                }
             ],
             tarian: [
-                { nama: "Tari Kecak", asal: "Bali", desc: "Tari Kecak adalah tarian sakral yang berasal dari Pulau Bali dan merupakan salah satu tarian paling ikonik Indonesia yang telah dikenal di seluruh dunia. Tarian ini unik karena tidak menggunakan iringan musik dari alat musik apapun, melainkan menggunakan suara seruan (cak cak cak) yang dilantunkan secara serempak dan ritmis oleh puluhan hingga ratusan penari laki-laki yang duduk melingkar. Suara cak inilah yang kemudian menjadi nama tarian ini. Tari Kecak mengisahkan cerita dari epik Ramayana, khususnya bagian di mana Rama berusaha menyelamatkan Dewi Sita yang diculik oleh Raja Rahwana. Para penari duduk melingkar berlapis-lapis sambil mengangkat kedua tangan dan menggerakkannya dengan gerakan yang terkoordinasi sempurna, menggambarkan pasukan kera dari Kerajaan Sugriwa yang membantu Rama dalam pertempuran melawan Rahwana. Di tengah lingkaran para penari berlangsung pertunjukan dramatisasi cerita Ramayana oleh beberapa penari utama", images: ["tari kecak 2.png", "tari kecak real.png"] },
-                { nama: "Tari Saman", asal: "Aceh", desc: "Tari Saman adalah tarian yang berasal dari suku Gayo di Provinsi Aceh dan telah diakui oleh UNESCO sebagai Warisan Budaya Tak Benda yang memerlukan perlindungan mendesak sejak tahun 2011. Tarian ini dikenal sebagai tarian yang sangat memukau karena kecepatan dan kekompakan gerakan para penarinya yang harus sinkron secara sempurna satu sama lain tanpa satu pun penari yang boleh salah gerakan. Gerakan utama dalam Tari Saman meliputi tepukan tangan, tepukan dada, tepukan paha, dan goyangan kepala yang dilakukan secara bersamaan dan bergantian dengan tempo yang semakin lama semakin cepat. Penari duduk bersimpuh dalam barisan lurus dan tidak pernah berdiri selama pertunjukan berlangsung. Koordinasi antara seluruh penari yang bisa berjumlah belasan hingga puluhan orang ini dilakukan melalui latihan yang sangat intensif dan disiplin tinggi.", images: ["tari saman.png", "tari saman real.png"] },
-                { nama: "Tari Jaipong", asal: "Jawa Barat (Sunda)", desc: "Tari Jaipong adalah tarian tradisional yang berasal dari Jawa Barat dan merupakan salah satu tarian yang paling populer dan representatif dari budaya Sunda. Tarian ini diciptakan pada sekitar tahun 1960-an oleh seniman besar Sunda bernama Gugum Gumbira yang terinspirasi dari gerak-gerak tari dalam kesenian rakyat seperti Ketuk Tilu, Kliningan, dan pencak silat Sunda. Gerakan Tari Jaipong dikenal sangat dinamis, lincah, dan energik. Beberapa gerakan khas yang selalu ada dalam Tari Jaipong antara lain Bukaan yaitu gerakan pembuka yang anggun, Pencugan yaitu gerakan kaki yang cepat dan terkesan spontan, serta Ngala yaitu gerakan perpindahan arah yang tiba-tiba dan mengejutkan. Gerakan-gerakan ini dikombinasikan dengan ekspresi wajah dan pandangan mata yang ekspresif.", images: ["tari jaipong.png", "tari jaipong real.png"] },
-                { nama: "Tari Piring", asal: "Sumatera Barat", desc: "Tari Piring atau dalam bahasa Minang disebut Tari Piriang adalah tarian tradisional yang berasal dari daerah Solok, Sumatera Barat dan merupakan salah satu tarian paling terkenal dari budaya Minangkabau. Tarian ini dinamakan Tari Piring karena para penarinya memegang piring di kedua telapak tangan dan memainkan piring-piring tersebut dengan gerakan yang cepat dan lincah tanpa menjatuhkannya. Pada awalnya Tari Piring merupakan tarian ritual yang dipersembahkan kepada para dewa sebagai ungkapan rasa syukur atas hasil panen yang melimpah. Para penari memainkan piring sebagai wadah sesajen yang berisi hasil bumi untuk dipersembahkan. Seiring berjalannya waktu, fungsi ritual ini berkembang menjadi tarian pertunjukan yang tetap mempertahankan unsur estetika gerakannya.", images: ["tari piring.png", "tari piring real.png"] }
+                { nama: "Tari Kecak",
+                  sumber: "Credit Gambar by Karya Adalah Doa dan Aulia", 
+                  asal: "Bali", 
+                  desc: "Tari Kecak adalah tarian sakral yang berasal dari Pulau Bali dan merupakan salah satu tarian paling ikonik Indonesia yang telah dikenal di seluruh dunia. Tarian ini unik karena tidak menggunakan iringan musik dari alat musik apapun, melainkan menggunakan suara seruan (cak cak cak) yang dilantunkan secara serempak dan ritmis oleh puluhan hingga ratusan penari laki-laki yang duduk melingkar. Suara cak inilah yang kemudian menjadi nama tarian ini. Tari Kecak mengisahkan cerita dari epik Ramayana, khususnya bagian di mana Rama berusaha menyelamatkan Dewi Sita yang diculik oleh Raja Rahwana. Para penari duduk melingkar berlapis-lapis sambil mengangkat kedua tangan dan menggerakkannya dengan gerakan yang terkoordinasi sempurna, menggambarkan pasukan kera dari Kerajaan Sugriwa yang membantu Rama dalam pertempuran melawan Rahwana. Di tengah lingkaran para penari berlangsung pertunjukan dramatisasi cerita Ramayana oleh beberapa penari utama", 
+                  images: ["tari kecak 2.png", "tari kecak real.png"] 
+                },
+                { nama: "Tari Saman",
+                  sumber: "Credit Gambar by Visual CO dan Umam", 
+                  asal: "Aceh", 
+                  desc: "Tari Saman adalah tarian yang berasal dari suku Gayo di Provinsi Aceh dan telah diakui oleh UNESCO sebagai Warisan Budaya Tak Benda yang memerlukan perlindungan mendesak sejak tahun 2011. Tarian ini dikenal sebagai tarian yang sangat memukau karena kecepatan dan kekompakan gerakan para penarinya yang harus sinkron secara sempurna satu sama lain tanpa satu pun penari yang boleh salah gerakan. Gerakan utama dalam Tari Saman meliputi tepukan tangan, tepukan dada, tepukan paha, dan goyangan kepala yang dilakukan secara bersamaan dan bergantian dengan tempo yang semakin lama semakin cepat. Penari duduk bersimpuh dalam barisan lurus dan tidak pernah berdiri selama pertunjukan berlangsung. Koordinasi antara seluruh penari yang bisa berjumlah belasan hingga puluhan orang ini dilakukan melalui latihan yang sangat intensif dan disiplin tinggi.", 
+                  images: ["tari saman.png", "tari saman real.png"] 
+                },
+                { nama: "Tari Jaipong",
+                  sumber: "Credit Gambar by Gunawan dan Tegaraya", 
+                  asal: "Jawa Barat (Sunda)", 
+                  desc: "Tari Jaipong adalah tarian tradisional yang berasal dari Jawa Barat dan merupakan salah satu tarian yang paling populer dan representatif dari budaya Sunda. Tarian ini diciptakan pada sekitar tahun 1960-an oleh seniman besar Sunda bernama Gugum Gumbira yang terinspirasi dari gerak-gerak tari dalam kesenian rakyat seperti Ketuk Tilu, Kliningan, dan pencak silat Sunda. Gerakan Tari Jaipong dikenal sangat dinamis, lincah, dan energik. Beberapa gerakan khas yang selalu ada dalam Tari Jaipong antara lain Bukaan yaitu gerakan pembuka yang anggun, Pencugan yaitu gerakan kaki yang cepat dan terkesan spontan, serta Ngala yaitu gerakan perpindahan arah yang tiba-tiba dan mengejutkan. Gerakan-gerakan ini dikombinasikan dengan ekspresi wajah dan pandangan mata yang ekspresif.", 
+                  images: ["tari jaipong.png", "tari jaipong real.png"] 
+                },
+                { nama: "Tari Piring",
+                  sumber: "Credit Gambar by Simply Amazing dan Kabar Sumber",
+                  asal: "Sumatera Barat", 
+                  desc: "Tari Piring atau dalam bahasa Minang disebut Tari Piriang adalah tarian tradisional yang berasal dari daerah Solok, Sumatera Barat dan merupakan salah satu tarian paling terkenal dari budaya Minangkabau. Tarian ini dinamakan Tari Piring karena para penarinya memegang piring di kedua telapak tangan dan memainkan piring-piring tersebut dengan gerakan yang cepat dan lincah tanpa menjatuhkannya. Pada awalnya Tari Piring merupakan tarian ritual yang dipersembahkan kepada para dewa sebagai ungkapan rasa syukur atas hasil panen yang melimpah. Para penari memainkan piring sebagai wadah sesajen yang berisi hasil bumi untuk dipersembahkan. Seiring berjalannya waktu, fungsi ritual ini berkembang menjadi tarian pertunjukan yang tetap mempertahankan unsur estetika gerakannya.", 
+                  images: ["tari piring.png", "tari piring real.png"] 
+                }
             ],
             pakaian: [
-                { nama: "Ulos", asal: "Sumatera Utara", desc: "Kain Ulos adalah kain tenun adat yang berasal dari suku Batak di Provinsi Sumatera Utara dan merupakan salah satu warisan budaya tekstil paling penting di Indonesia. Kata Ulos dalam bahasa Batak berarti kain atau selimut. Namun bagi masyarakat Batak, Ulos bukan sekadar kain biasa, melainkan memiliki makna spiritual yang sangat dalam sebagai simbol kasih sayang, ikatan persaudaraan, dan berkat yang diberikan dari seseorang kepada orang lain. Kain Ulos ditenun secara tradisional menggunakan alat tenun sederhana oleh para perempuan Batak yang mewarisi keahlian ini secara turun-temurun. Pembuatan satu lembar Ulos berkualitas tinggi bisa memakan waktu berhari-hari hingga berminggu-minggu. Motif-motif Ulos sangat khas dengan dominasi garis-garis geometris dan warna-warna yang kuat seperti merah, hitam, dan putih, meskipun setiap marga Batak memiliki ciri motif tersendiri.", images: ["kain uls.png", "kain ulos real.png"] },
-                { nama: "Kebaya Sunda", asal: "Jawa Barat (Sunda)", desc: "Kebaya Sunda adalah pakaian adat perempuan khas suku Sunda dari Provinsi Jawa Barat yang memiliki ciri khas berbeda dari kebaya Jawa pada umumnya. Kebaya Sunda dikenal dengan tampilannya yang lebih cerah, berwarna-warni, dan penuh dengan bordir atau sulaman bunga yang indah, mencerminkan karakter masyarakat Sunda yang dikenal ramah, ekspresif, dan mencintai keindahan alam. Kebaya Sunda umumnya dibuat dari bahan yang ringan dan nyaman seperti bahan sifon, sutra, atau brokat dengan pilihan warna yang berani seperti merah muda, hijau toska, biru muda, dan kuning. Motif bordiran bunga yang menghiasi kebaya ini biasanya terinspirasi dari kekayaan flora di tanah Sunda yang subur. Kebaya Sunda selalu dipadupadankan dengan kain batik atau kain bermotif yang dililitkan sebagai bawahan, serta selendang yang dikenakan di bahu atau pinggang.", images: ["pakaian adat sunda.png", "sunda.png"] },
-                { nama: "Kebaya", asal: "Jawa", desc: "Kebaya adalah pakaian tradisional perempuan yang merupakan salah satu busana paling ikonik Indonesia dan telah menjadi simbol keanggunan serta identitas perempuan Nusantara. Kebaya telah diakui oleh UNESCO sebagai Warisan Budaya Tak Benda dari Indonesia pada tahun 2023. Meskipun berasal dari tradisi Jawa, Kebaya telah berkembang menjadi busana yang dipakai di seluruh wilayah Indonesia dengan variasi gaya yang berbeda-beda di setiap daerah. Kebaya adalah atasan berbentuk blus panjang yang dipadukan dengan kain batik atau kain tenun sebagai bawahan yang dililitkan. Bahan Kebaya umumnya berupa kain tipis seperti sutra, brokat, beludru, atau katun yang dihiasi dengan sulaman tangan yang sangat halus dan rumit. Proses pembuatan Kebaya berkualitas tinggi bisa memakan waktu berminggu-minggu karena kehalusan bordirannya dikerjakan dengan teliti secara manual.", images: ["jawa2.png", "jawa.png"] },
-                { nama: "Bodo", asal: "Sulawesi Selatan", desc: "Baju Bodo adalah pakaian adat tertua di dunia yang masih digunakan hingga saat ini, berasal dari suku Bugis dan Makassar di Provinsi Sulawesi Selatan. Baju Bodo diperkirakan sudah ada sejak lebih dari 3.000 tahun lalu dan merupakan salah satu warisan busana tradisional yang paling tua usianya di Asia Tenggara. Nama Bodo berasal dari bahasa Bugis yang berarti pendek, menggambarkan potongan lengan baju ini yang berukuran pendek dan lebar.Baju Bodo memiliki bentuk yang sangat sederhana yaitu berbentuk persegi dengan bukaan kepala di tengah, berlengan pendek lurus dan lebar, tanpa kerah, serta tanpa kancing ataupun ritsleting. Meskipun terlihat sederhana, keistimewaan Baju Bodo terletak pada bahannya yang sangat mewah yaitu kain muslin atau sutra tipis semi-transparan yang memberikan kesan anggun dan feminin. Di masa lalu, tingkat transparansi kain Baju Bodo menunjukkan status sosial pemakainya.", images: ["bodo.png", "bodo real.png"] }
+                { nama: "Ulos",
+                  sumber: "Credit Gambar by Dalvint dan Umam", 
+                  asal: "Sumatera Utara", 
+                  desc: "Kain Ulos adalah kain tenun adat yang berasal dari suku Batak di Provinsi Sumatera Utara dan merupakan salah satu warisan budaya tekstil paling penting di Indonesia. Kata Ulos dalam bahasa Batak berarti kain atau selimut. Namun bagi masyarakat Batak, Ulos bukan sekadar kain biasa, melainkan memiliki makna spiritual yang sangat dalam sebagai simbol kasih sayang, ikatan persaudaraan, dan berkat yang diberikan dari seseorang kepada orang lain. Kain Ulos ditenun secara tradisional menggunakan alat tenun sederhana oleh para perempuan Batak yang mewarisi keahlian ini secara turun-temurun. Pembuatan satu lembar Ulos berkualitas tinggi bisa memakan waktu berhari-hari hingga berminggu-minggu. Motif-motif Ulos sangat khas dengan dominasi garis-garis geometris dan warna-warna yang kuat seperti merah, hitam, dan putih, meskipun setiap marga Batak memiliki ciri motif tersendiri.", 
+                  images: ["kain ulos.png", "kain ulos real.png"] 
+                },
+                { nama: "Kebaya Sunda",
+                  sumber: "Credit Gambar by Majalah Bobo dan alghazali7", 
+                  asal: "Jawa Barat (Sunda)", 
+                  desc: "Kebaya Sunda adalah pakaian adat perempuan khas suku Sunda dari Provinsi Jawa Barat yang memiliki ciri khas berbeda dari kebaya Jawa pada umumnya. Kebaya Sunda dikenal dengan tampilannya yang lebih cerah, berwarna-warni, dan penuh dengan bordir atau sulaman bunga yang indah, mencerminkan karakter masyarakat Sunda yang dikenal ramah, ekspresif, dan mencintai keindahan alam. Kebaya Sunda umumnya dibuat dari bahan yang ringan dan nyaman seperti bahan sifon, sutra, atau brokat dengan pilihan warna yang berani seperti merah muda, hijau toska, biru muda, dan kuning. Motif bordiran bunga yang menghiasi kebaya ini biasanya terinspirasi dari kekayaan flora di tanah Sunda yang subur. Kebaya Sunda selalu dipadupadankan dengan kain batik atau kain bermotif yang dililitkan sebagai bawahan, serta selendang yang dikenakan di bahu atau pinggang.", 
+                  images: ["pakaian adat sunda.png", "sunda.png"] 
+                },
+                { nama: "Kebaya",
+                  sumber:"Credit Gambar by Tiaratan 26 dan Vittorio Wedding Solo", 
+                  asal: "Jawa", 
+                  desc: "Kebaya adalah pakaian tradisional perempuan yang merupakan salah satu busana paling ikonik Indonesia dan telah menjadi simbol keanggunan serta identitas perempuan Nusantara. Kebaya telah diakui oleh UNESCO sebagai Warisan Budaya Tak Benda dari Indonesia pada tahun 2023. Meskipun berasal dari tradisi Jawa, Kebaya telah berkembang menjadi busana yang dipakai di seluruh wilayah Indonesia dengan variasi gaya yang berbeda-beda di setiap daerah. Kebaya adalah atasan berbentuk blus panjang yang dipadukan dengan kain batik atau kain tenun sebagai bawahan yang dililitkan. Bahan Kebaya umumnya berupa kain tipis seperti sutra, brokat, beludru, atau katun yang dihiasi dengan sulaman tangan yang sangat halus dan rumit. Proses pembuatan Kebaya berkualitas tinggi bisa memakan waktu berminggu-minggu karena kehalusan bordirannya dikerjakan dengan teliti secara manual.", 
+                  images: ["jawa2.png", "jawa.png"] 
+                },
+                { nama: "Bodo", 
+                  sumber: "Credit Gambar by Nana Hera dan Salwa Asilah",
+                  asal: "Sulawesi Selatan", 
+                  desc: "Baju Bodo adalah pakaian adat tertua di dunia yang masih digunakan hingga saat ini, berasal dari suku Bugis dan Makassar di Provinsi Sulawesi Selatan. Baju Bodo diperkirakan sudah ada sejak lebih dari 3.000 tahun lalu dan merupakan salah satu warisan busana tradisional yang paling tua usianya di Asia Tenggara. Nama Bodo berasal dari bahasa Bugis yang berarti pendek, menggambarkan potongan lengan baju ini yang berukuran pendek dan lebar.Baju Bodo memiliki bentuk yang sangat sederhana yaitu berbentuk persegi dengan bukaan kepala di tengah, berlengan pendek lurus dan lebar, tanpa kerah, serta tanpa kancing ataupun ritsleting. Meskipun terlihat sederhana, keistimewaan Baju Bodo terletak pada bahannya yang sangat mewah yaitu kain muslin atau sutra tipis semi-transparan yang memberikan kesan anggun dan feminin. Di masa lalu, tingkat transparansi kain Baju Bodo menunjukkan status sosial pemakainya.", 
+                  images: ["bodo.png", "bodo real.png"] 
+                }
             ],
             laguDaerah: [
                 { 
-                    nama: "Manuk Dadali", 
+                    nama: "Manuk Dadali",
+                    sumber: "Credit Gambar by Ninda dan Ervan Ernanda",
                     asal: "Jawa Barat (Sunda)", 
                     desc: "Manuk Dadali adalah lagu daerah yang berasal dari tanah Sunda, Jawa Barat. Dalam bahasa Sunda, Manuk berarti burung dan Dadali adalah sebutan untuk burung Garuda dalam bahasa Sunda. Jadi Manuk Dadali secara harfiah berarti burung Garuda. Lagu ini diciptakan oleh Sambas Mangundikarta dan merupakan salah satu lagu daerah Sunda yang paling dikenal dan sering dinyanyikan.Lirik lagu Manuk Dadali melukiskan keagungan dan kemuliaan burung Garuda yang terbang tinggi melayang di angkasa dengan gagah perkasa. Burung Garuda digambarkan sebagai simbol keberanian, kemerdekaan, dan jiwa yang bebas. Melalui gambaran burung Garuda ini, lagu Manuk Dadali sejatinya mengajarkan semangat nasionalisme dan kebanggaan terhadap lambang negara Indonesia kepada anak-anak Sunda khususnya dan seluruh rakyat Indonesia umumnya.",
                     images: ["sundaa.png", "manuk.png"],
                     youtube: "https://www.youtube.com/embed/rxYGXtkn3TI?si=lLfhl0BCQW_QgytK" 
                 },
                 { 
-                    nama: "Bubuy Bulan", 
+                    nama: "Bubuy Bulan",
+                    sumber: "Credit Gambar by Ninda dan Ryan Relasi", 
                     asal: "Jawa Barat (Sunda)", 
                     desc: "Bubuy Bulan adalah lagu daerah yang berasal dari Jawa Barat dan merupakan salah satu lagu Sunda paling terkenal yang sudah akrab di telinga masyarakat luas. Kata Bubuy dalam bahasa Sunda berarti membakar atau mematangkan sesuatu dengan cara dikubur dalam api atau bara. Lagu ini melukiskan gambaran keindahan bulan yang bersinar di langit malam dan keindahan bintang yang bertebaran.Lirik lagu Bubuy Bulan mengandung makna yang dalam mengenai keindahan alam malam Sunda, di mana bulan purnama digambarkan dengan sangat puitis dan romantis. Namun secara tersirat lagu ini juga mengandung pesan tentang kerinduan, cinta, dan perasaan yang mendalam yang diungkapkan melalui perumpamaan keindahan bulan dan bintang. Liriknya yang puitis mencerminkan kekayaan sastra dan kepekaan estetika masyarakat Sunda terhadap keindahan alam semesta", 
                     images: ["sundaa.png", "ibu dan anak.png"],
                     youtube: "https://www.youtube.com/embed/j1iMMvpKo-4?si=p_SM4J-eumltOGgK"
                 },
                 { 
-                    nama: "Yamko Rambe Yamko", 
+                    nama: "Yamko Rambe Yamko",
+                    sumber: "Credit Gambar by Najma Syafa Kamila dan Ian wongkar", 
                     asal: "Papua", 
                     desc: "Yamko Rambe Yamko adalah lagu daerah yang berasal dari Papua dan merupakan salah satu lagu daerah Papua yang paling dikenal di seluruh Indonesia. Lagu ini dinyanyikan dalam bahasa daerah Papua dengan lirik yang mengandung makna mendalam tentang perasaan sedih seorang anak yang kehilangan saudara-saudaranya dalam sebuah pertempuran atau konflik.Judul dan lirik lagu ini merupakan seruan ekspresi kesedihan yang mendalam. Secara keseluruhan lagu ini menceritakan penderitaan dan duka yang dirasakan oleh seseorang yang ditinggalkan orang-orang yang dicintainya. Namun di balik kesedihan itu terkandung juga pesan tentang pentingnya perdamaian, persatuan, dan cinta kasih antar sesama manusia agar tragedi serupa tidak terulang kembali.",
                     images: ["papua2.png", "papua.png"],
@@ -824,6 +896,7 @@
                 },
                 { 
                     nama: "Soleram", 
+                    sumber: "Credit Gambar by Ninda dan gamming trivia",
                     asal: "Riau", 
                     desc: "Soleram adalah lagu daerah yang berasal dari Provinsi Riau dan merupakan lagu pengantar tidur (ninabobo) khas budaya Melayu Riau yang sudah sangat tua usianya. Lagu ini telah diwariskan dari generasi ke generasi dan menjadi bagian tak terpisahkan dari kehidupan masyarakat Melayu Riau dalam mendidik dan mengasuh anak-anak mereka.Kata Soleram berasal dari bahasa Arab Sholawat yang berarti doa dan pujian kepada Nabi Muhammad SAW. Hal ini mencerminkan kuatnya pengaruh Islam dalam budaya Melayu Riau. Lirik lagu Soleram mengandung pesan tentang pentingnya menjaga hubungan baik dengan sesama, menyayangi orang-orang di sekitar kita, dan hidup dalam kebersamaan yang penuh kasih sayang. Pesan-pesan ini disampaikan dengan cara yang sangat halus dan puitis sesuai dengan karakter komunikasi budaya Melayu yang dikenal penuh dengan perumpamaan dan kiasan.", 
                     images: ["riau2.png", "riau.png"],
@@ -831,18 +904,73 @@
                 }
             ],
             pancasila: [
-                { nama: "Sila 1: Bintang Emas", asal: "Lambang Pancasila", desc: "Sila pertama Pancasila berbunyi Ketuhanan Yang Maha Es dan dilambangkan dengan bintang emas berlatar belakang hitam yang berada di tengah-tengah perisai Garuda Pancasila. Bintang emas melambangkan cahaya yang menerangi kehidupan, sebagaimana Tuhan Yang Maha Esa menjadi cahaya dan petunjuk bagi seluruh umat manusia dalam menjalani kehidupan.Sila pertama menegaskan bahwa bangsa Indonesia adalah bangsa yang percaya kepada Tuhan Yang Maha Esa. Indonesia mengakui dan menghormati enam agama yaitu Islam, Kristen Protestan, Katolik, Hindu, Buddha, dan Konghucu beserta kepercayaan-kepercayaan lainnya yang dianut oleh warganya. Setiap warga negara Indonesia bebas memeluk dan menjalankan ibadah sesuai agama dan kepercayaannya masing-masing tanpa adanya paksaan atau diskriminasi.", images: ["bintang.png"] },
-                { nama: "Sila 2: Rantai Emas", asal: "Lambang Pancasila", desc: "Sila kedua Pancasila berbunyi Kemanusiaan yang Adil dan Beradab dan dilambangkan dengan rantai emas yang terdiri dari mata rantai persegi dan lingkaran yang saling berkaitan. Mata rantai berbentuk persegi melambangkan laki-laki, sementara mata rantai berbentuk lingkaran melambangkan perempuan. Keterkaitan erat antara mata rantai ini melambangkan bahwa setiap manusia, laki-laki maupun perempuan, saling membutuhkan dan harus saling membantu.Sila kedua mengandung makna bahwa setiap manusia memiliki harkat dan martabat yang sama di hadapan Tuhan dan di mata hukum, tidak peduli apa suku, agama, warna kulit, atau latar belakang sosialnya. Bangsa Indonesia harus bersikap adil kepada semua orang dan memperlakukan setiap orang dengan bermartabat sesuai nilai-nilai kemanusiaan yang beradab dan berakhlak mulia.", images: ["rantai.png"] },
-                { nama: "Sila 3: Pohon Beringin", asal: "Lambang Pancasila", desc: "Sila ketiga Pancasila berbunyi Persatuan Indonesia dan dilambangkan dengan pohon beringin besar berlatar belakang putih. Pohon beringin dipilih sebagai lambang karena merupakan pohon besar yang memiliki banyak akar gantung yang kuat menghujam ke tanah. Hal ini melambangkan Indonesia sebagai negara besar yang memiliki beragam suku, bahasa, budaya, dan agama namun tetap bersatu dalam satu bangsa dan satu tanah air.Sila ketiga menegaskan bahwa meskipun Indonesia terdiri dari lebih dari 17.000 pulau, lebih dari 1.300 suku bangsa, dan lebih dari 700 bahasa daerah yang berbeda, seluruh keberagaman itu tidak boleh menjadi sumber perpecahan. Sebaliknya keberagaman tersebut harus menjadi kekuatan dan kekayaan bangsa yang patut disyukuri dan dijaga. Semboyan Bhinneka Tunggal Ika yang berarti berbeda-beda tetapi tetap satu jiwa merupakan perwujudan nyata dari sila ketiga.", images: ["bringin.png"] },
-                { nama: "Sila 4: Kepala Banteng", asal: "Lambang Pancasila", desc: "Sila keempat Pancasila dilambangkan dengan kepala banteng berwarna hitam berlatar belakang merah. Banteng merupakan hewan sosial yang hidup berkelompok dan selalu mengambil keputusan secara bersama dalam kelompoknya. Hal ini melambangkan semangat musyawarah dan kebersamaan dalam mengambil keputusan yang menjadi ciri khas bangsa Indonesia. Sila keempat mengandung makna bahwa sistem pemerintahan Indonesia adalah demokrasi, di mana setiap warga negara memiliki hak yang sama untuk menyampaikan pendapat dan berpartisipasi dalam pengambilan keputusan. Setiap permasalahan sebaiknya diselesaikan melalui musyawarah untuk mencapai mufakat (kesepakatan bersama) bukan melalui cara-cara kekerasan atau pemaksaan kehendak.", images: ["banteng.png"] },
-                { nama: "Sila 5: Padi dan Kapas", asal: "Lambang Pancasila", desc: "Sila kelima Pancasila berbunyi Keadilan Sosial bagi Seluruh Rakyat Indonesia dan dilambangkan dengan padi dan kapas. Padi melambangkan kebutuhan pangan (makanan) dan kapas melambangkan kebutuhan sandang (pakaian). Kedua kebutuhan dasar ini harus dapat dipenuhi secara adil dan merata oleh seluruh rakyat Indonesia tanpa terkecuali, tidak boleh hanya dinikmati oleh sebagian kecil orang saja. Sila kelima menegaskan cita-cita bangsa Indonesia untuk mewujudkan masyarakat yang adil dan sejahtera, di mana setiap warga negara mendapatkan hak-haknya secara setara dan tidak ada ketimpangan yang terlalu besar antara si kaya dan si miskin. Keadilan dalam sila kelima mencakup keadilan di bidang ekonomi, hukum, sosial, dan budaya yang harus dirasakan oleh seluruh rakyat dari Sabang sampai Merauke.", images: ["padi.png"] }
+                { nama: "Sila 1: Bintang Emas", 
+                  sumber: "Credit Gambar by Lucky Feranita",
+                  asal: "Lambang Pancasila", 
+                  desc: "Sila pertama Pancasila berbunyi Ketuhanan Yang Maha Es dan dilambangkan dengan bintang emas berlatar belakang hitam yang berada di tengah-tengah perisai Garuda Pancasila. Bintang emas melambangkan cahaya yang menerangi kehidupan, sebagaimana Tuhan Yang Maha Esa menjadi cahaya dan petunjuk bagi seluruh umat manusia dalam menjalani kehidupan.Sila pertama menegaskan bahwa bangsa Indonesia adalah bangsa yang percaya kepada Tuhan Yang Maha Esa. Indonesia mengakui dan menghormati enam agama yaitu Islam, Kristen Protestan, Katolik, Hindu, Buddha, dan Konghucu beserta kepercayaan-kepercayaan lainnya yang dianut oleh warganya. Setiap warga negara Indonesia bebas memeluk dan menjalankan ibadah sesuai agama dan kepercayaannya masing-masing tanpa adanya paksaan atau diskriminasi.", 
+                  images: ["bintang.png"] 
+                },
+                { nama: "Sila 2: Rantai Emas",
+                  sumber: "Credit Gambar by Lucky Feranita", 
+                  asal: "Lambang Pancasila", 
+                  desc: "Sila kedua Pancasila berbunyi Kemanusiaan yang Adil dan Beradab dan dilambangkan dengan rantai emas yang terdiri dari mata rantai persegi dan lingkaran yang saling berkaitan. Mata rantai berbentuk persegi melambangkan laki-laki, sementara mata rantai berbentuk lingkaran melambangkan perempuan. Keterkaitan erat antara mata rantai ini melambangkan bahwa setiap manusia, laki-laki maupun perempuan, saling membutuhkan dan harus saling membantu.Sila kedua mengandung makna bahwa setiap manusia memiliki harkat dan martabat yang sama di hadapan Tuhan dan di mata hukum, tidak peduli apa suku, agama, warna kulit, atau latar belakang sosialnya. Bangsa Indonesia harus bersikap adil kepada semua orang dan memperlakukan setiap orang dengan bermartabat sesuai nilai-nilai kemanusiaan yang beradab dan berakhlak mulia.", 
+                  images: ["rantai.png"] 
+                },
+                { nama: "Sila 3: Pohon Beringin",
+                  sumber: "Credit Gambar by Rizky Darmawan", 
+                  asal: "Lambang Pancasila", 
+                  desc: "Sila ketiga Pancasila berbunyi Persatuan Indonesia dan dilambangkan dengan pohon beringin besar berlatar belakang putih. Pohon beringin dipilih sebagai lambang karena merupakan pohon besar yang memiliki banyak akar gantung yang kuat menghujam ke tanah. Hal ini melambangkan Indonesia sebagai negara besar yang memiliki beragam suku, bahasa, budaya, dan agama namun tetap bersatu dalam satu bangsa dan satu tanah air.Sila ketiga menegaskan bahwa meskipun Indonesia terdiri dari lebih dari 17.000 pulau, lebih dari 1.300 suku bangsa, dan lebih dari 700 bahasa daerah yang berbeda, seluruh keberagaman itu tidak boleh menjadi sumber perpecahan. Sebaliknya keberagaman tersebut harus menjadi kekuatan dan kekayaan bangsa yang patut disyukuri dan dijaga. Semboyan Bhinneka Tunggal Ika yang berarti berbeda-beda tetapi tetap satu jiwa merupakan perwujudan nyata dari sila ketiga.", 
+                  images: ["bringin.png"] 
+                },
+                { nama: "Sila 4: Kepala Banteng", 
+                  sumber: "Credit Gambar by Lucky Feranita",
+                  asal: "Lambang Pancasila", 
+                  desc: "Sila keempat Pancasila dilambangkan dengan kepala banteng berwarna hitam berlatar belakang merah. Banteng merupakan hewan sosial yang hidup berkelompok dan selalu mengambil keputusan secara bersama dalam kelompoknya. Hal ini melambangkan semangat musyawarah dan kebersamaan dalam mengambil keputusan yang menjadi ciri khas bangsa Indonesia. Sila keempat mengandung makna bahwa sistem pemerintahan Indonesia adalah demokrasi, di mana setiap warga negara memiliki hak yang sama untuk menyampaikan pendapat dan berpartisipasi dalam pengambilan keputusan. Setiap permasalahan sebaiknya diselesaikan melalui musyawarah untuk mencapai mufakat (kesepakatan bersama) bukan melalui cara-cara kekerasan atau pemaksaan kehendak.", 
+                  images: ["banteng.png"] 
+                },
+                { nama: "Sila 5: Padi dan Kapas", 
+                  sumber: "Credit Gambar by Lucky Feranita",
+                  asal: "Lambang Pancasila", 
+                  desc: "Sila kelima Pancasila berbunyi Keadilan Sosial bagi Seluruh Rakyat Indonesia dan dilambangkan dengan padi dan kapas. Padi melambangkan kebutuhan pangan (makanan) dan kapas melambangkan kebutuhan sandang (pakaian). Kedua kebutuhan dasar ini harus dapat dipenuhi secara adil dan merata oleh seluruh rakyat Indonesia tanpa terkecuali, tidak boleh hanya dinikmati oleh sebagian kecil orang saja. Sila kelima menegaskan cita-cita bangsa Indonesia untuk mewujudkan masyarakat yang adil dan sejahtera, di mana setiap warga negara mendapatkan hak-haknya secara setara dan tidak ada ketimpangan yang terlalu besar antara si kaya dan si miskin. Keadilan dalam sila kelima mencakup keadilan di bidang ekonomi, hukum, sosial, dan budaya yang harus dirasakan oleh seluruh rakyat dari Sabang sampai Merauke.", 
+                  images: ["padi.png"] 
+                }
             ],
             agama: [
-                { nama: "Islam", asal: "Indonesia", desc: "Tempat Ibadah : Masjid Kitab Suci : Al-Qur'an Islam adalah agama yang dipeluk oleh mayoritas penduduk Indonesia, menjadikan Indonesia sebagai negara dengan populasi muslim terbesar di dunia. Agama Islam masuk ke Indonesia diperkirakan pada abad ke-7 hingga ke-13 Masehi melalui jalur perdagangan oleh para pedagang Arab, Gujarat, dan Persia yang singgah di pelabuhan-pelabuhan Nusantara.Islam mengajarkan bahwa Allah SWT adalah satu-satunya Tuhan yang wajib disembah dan Nabi Muhammad SAW adalah utusan terakhir-Nya. Lima kewajiban pokok seorang Muslim disebut Rukun Islam yaitu mengucapkan dua kalimat syahadat, melaksanakan sholat lima waktu sehari semalam, mengeluarkan zakat, berpuasa di bulan Ramadhan, dan menunaikan ibadah haji bagi yang mampu. Hari-hari besar Islam yang dirayakan di Indonesia antara lain Idul Fitri (Lebaran) yang merupakan hari raya setelah selesai berpuasa selama satu bulan penuh di bulan Ramadhan, Idul Adha (Lebaran Haji) yang dirayakan dengan ibadah haji dan penyembelihan hewan kurban, Maulid Nabi yang memperingati hari kelahiran Nabi Muhammad SAW, serta Isra Mi'raj yang memperingati perjalanan malam Nabi Muhammad dari Mekah ke Yerusalem dan ke langit ketujuh.", images: ["masjid2.png", "masjid.png"], audio: "Adzan - Riko The Series.mp3" },
-                { nama: "Kristen", asal: "Indonesia", desc: "Tempat Ibadah : Kelenteng (Litang) Kitab Suci : Si Shu Wu Jing (Kitab Yang Empat dan Lima Klasik)Kristen atau Kristen Protestan adalah agama yang mengajarkan ajaran Yesus Kristus berdasarkan Alkitab yang terdiri dari Perjanjian Lama dan Perjanjian Baru. Agama Kristen masuk ke Indonesia bersamaan dengan kedatangan bangsa Eropa, terutama Portugis dan Belanda, pada abad ke-16. Saat ini Kristen Protestan banyak dianut oleh masyarakat di wilayah Indonesia Timur seperti Papua, Maluku, Sulawesi Utara, serta masyarakat suku Batak di Sumatera Utara.Ajaran utama Kristen berpusat pada keyakinan bahwa Yesus Kristus adalah Anak Allah yang lahir ke dunia untuk menyelamatkan umat manusia dari dosa melalui kematian dan kebangkitan-Nya. Umat Kristen percaya kepada Trinitas atau Tritunggal Mahakudus yaitu Allah Bapa, Allah Anak (Yesus Kristus), dan Roh Kudus sebagai tiga pribadi yang bersatu dalam satu Allah.Hari-hari besar Kristen yang dirayakan di Indonesia antara lain Natal pada tanggal 25 Desember yang merayakan kelahiran Yesus Kristus, Paskah yang merayakan kebangkitan Yesus dari kematian, Kenaikan Yesus Kristus yang memperingati naiknya Yesus ke surga, serta Hari Pentakosta yang memperingati turunnya Roh Kudus kepada para murid Yesus. Umat Kristen beribadah di Gereja, umumnya pada hari Minggu sebagai hari yang dikuduskan.", images: ["gereja.png", "gereja real.png"], audio: "Church Bell Sound Effect.mp3" },
-                { nama: "Khonghucu", asal: "Indonesia", desc: "Tempat Ibadah : Kelenteng (Litang) Kitab Suci : Si Shu Wu Jing (Kitab Yang Empat dan Lima Klasik) Konghucu atau Konfusianisme adalah agama dan sistem filsafat yang bersumber dari ajaran Kong Hu Cu (Konfusius), seorang filsuf besar yang hidup di Tiongkok pada abad ke-6 hingga ke-5 sebelum Masehi. Di Indonesia, agama Konghucu banyak dianut oleh masyarakat keturunan Tionghoa yang sudah bermukim di Nusantara selama berabad-abad. Konghucu resmi diakui kembali sebagai salah satu dari enam agama yang diakui di Indonesia sejak tahun 2000.Ajaran Konghucu berpusat pada nilai-nilai moral dan etika kehidupan manusia. Lima nilai utama yang diajarkan Konghucu disebut Wu Chang yaitu Ren (cinta kasih dan kemanusiaan), Yi (kebenaran dan keadilan), Li (tata susila dan sopan santun), Zhi (kebijaksanaan), dan Xin (kepercayaan dan kejujuran). Konghucu sangat menekankan pentingnya penghormatan kepada orang tua, leluhur, dan guru sebagai landasan moral kehidupan yang baik.Hari-hari besar Konghucu yang dirayakan antara lain Imlek (Tahun Baru Imlek) yang merupakan perayaan tahun baru dalam kalender lunar Tionghoa dengan tradisi membersihkan rumah, memakai baju baru, dan memberikan angpao (amplop merah berisi uang), Cap Go Meh yang dirayakan 15 hari setelah Imlek sebagai penutup rangkaian perayaan tahun baru, serta Qingming yang merupakan hari penghormatan kepada leluhur dengan membersihkan dan mengunjungi makam keluarga.", images: ["klenteng.png", "klenteng real.png"], audio: "Lonceng Klenteng.mp3" },
-                { nama: "Hindu", asal: "Indonesia", desc: "Tempat Ibadah : Pura Kitab Suci : Weda (Veda) Hindu adalah salah satu agama tertua di dunia yang masuk ke Indonesia jauh sebelum agama-agama lainnya, diperkirakan sudah ada sejak abad ke-1 Masehi. Agama Hindu dibawa ke Nusantara oleh para brahmana dan pedagang dari India melalui jalur perdagangan. Pengaruh Hindu sangat kuat dalam membentuk peradaban dan kebudayaan Indonesia kuno, terbukti dari berdirinya kerajaan-kerajaan Hindu besar seperti Kutai, Majapahit, dan Tarumanegara. Saat ini Hindu paling banyak dianut oleh masyarakat Bali sehingga Bali dikenal sebagai Pulau Dewata.Agama Hindu mengajarkan keyakinan kepada Brahman (Tuhan Yang Maha Esa) yang memanifestasikan dirinya dalam bentuk Trimurti yaitu tiga dewa utama yang terdiri dari Brahma sebagai dewa pencipta, Wisnu sebagai dewa pemelihara, dan Siwa sebagai dewa pelebur. Konsep utama dalam Hindu antara lain Dharma (kebenaran dan kewajiban), Karma (hukum sebab-akibat dari perbuatan), dan Moksha (pembebasan jiwa dari lingkaran kelahiran kembali). Hari-hari besar Hindu yang dirayakan antara lain Nyepi (Tahun Baru Saka) yang merupakan hari sunyi dan hening total selama 24 jam di Bali di mana tidak ada aktivitas apapun, Galungan yang merayakan kemenangan Dharma (kebaikan) atas Adharma (kejahatan), Kuningan yang merupakan puncak perayaan Galungan, dan Saraswati yang merupakan hari pemujaan Dewi Saraswati sebagai dewi ilmu pengetahuan.", images: ["pura.png", "pura real.png"], audio: "Suara Genta.mp3" },
-                { nama: "Buddha", asal: "Indonesia", desc: "Tempat Ibadah : Vihara Kitab Suci : Tripitaka Buddha adalah agama yang bersumber dari ajaran Siddhartha Gautama yang hidup di India sekitar abad ke-5 sebelum Masehi. Siddhartha Gautama yang kemudian dikenal sebagai Sang Buddha (Yang Tercerahkan) mencapai pencerahan spiritual setelah bertapa di bawah pohon Bodhi di Bodh Gaya, India. Agama Buddha masuk ke Indonesia diperkirakan pada abad ke-2 Masehi dan pernah menjadi agama yang sangat berpengaruh pada masa kejayaan Kerajaan Sriwijaya dan Sailendra, terbukti dari pembangunan Candi Borobudur yang merupakan candi Buddha terbesar di dunia.Inti ajaran Buddha terdapat pada Empat Kebenaran Mulia yaitu hidup adalah penderitaan (dukkha), penderitaan disebabkan oleh nafsu dan keinginan, penderitaan dapat dihentikan, dan terdapat jalan untuk menghentikan penderitaan yang disebut Jalan Mulia Berunsur Delapan. Jalan tersebut meliputi pandangan benar, pikiran benar, ucapan benar, perbuatan benar, mata pencaharian benar, daya upaya benar, perhatian benar, dan konsentrasi benar. Hari-hari besar Buddha yang dirayakan di Indonesia antara lain Waisak yang merupakan hari paling suci dalam agama Buddha karena memperingati tiga peristiwa agung sekaligus yaitu kelahiran, pencerahan, dan wafatnya Sang Buddha Gautama, Asadha yang memperingati khotbah pertama Sang Buddha di Taman Rusa Isipathana, serta Kathina yang merupakan upacara persembahan jubah dan kebutuhan para bhikkhu (biksu) oleh umat Buddha sebagai bentuk dana dan penghormatan.", images: ["vihara2.png", "vihara.png"], audio: "Gong Sound.mp3" }
+                { nama: "Islam",
+                  sumber: "Credit Gambar by Viki Akbar dan Steve Photography", 
+                  asal: "Indonesia", 
+                  desc: "Tempat Ibadah : Masjid Kitab Suci : Al-Qur'an Islam adalah agama yang dipeluk oleh mayoritas penduduk Indonesia, menjadikan Indonesia sebagai negara dengan populasi muslim terbesar di dunia. Agama Islam masuk ke Indonesia diperkirakan pada abad ke-7 hingga ke-13 Masehi melalui jalur perdagangan oleh para pedagang Arab, Gujarat, dan Persia yang singgah di pelabuhan-pelabuhan Nusantara.Islam mengajarkan bahwa Allah SWT adalah satu-satunya Tuhan yang wajib disembah dan Nabi Muhammad SAW adalah utusan terakhir-Nya. Lima kewajiban pokok seorang Muslim disebut Rukun Islam yaitu mengucapkan dua kalimat syahadat, melaksanakan sholat lima waktu sehari semalam, mengeluarkan zakat, berpuasa di bulan Ramadhan, dan menunaikan ibadah haji bagi yang mampu. Hari-hari besar Islam yang dirayakan di Indonesia antara lain Idul Fitri (Lebaran) yang merupakan hari raya setelah selesai berpuasa selama satu bulan penuh di bulan Ramadhan, Idul Adha (Lebaran Haji) yang dirayakan dengan ibadah haji dan penyembelihan hewan kurban, Maulid Nabi yang memperingati hari kelahiran Nabi Muhammad SAW, serta Isra Mi'raj yang memperingati perjalanan malam Nabi Muhammad dari Mekah ke Yerusalem dan ke langit ketujuh.", 
+                  images: ["masjid2.png", "masjid.png"], 
+                  audio: "Adzan - Riko The Series.mp3" 
+                },
+                { nama: "Kristen",
+                  sumber: "Credit Gambar by Tree dan Tim Wikipedia",
+                  asal: "Indonesia", 
+                  desc: "Tempat Ibadah : Kelenteng (Litang) Kitab Suci : Si Shu Wu Jing (Kitab Yang Empat dan Lima Klasik)Kristen atau Kristen Protestan adalah agama yang mengajarkan ajaran Yesus Kristus berdasarkan Alkitab yang terdiri dari Perjanjian Lama dan Perjanjian Baru. Agama Kristen masuk ke Indonesia bersamaan dengan kedatangan bangsa Eropa, terutama Portugis dan Belanda, pada abad ke-16. Saat ini Kristen Protestan banyak dianut oleh masyarakat di wilayah Indonesia Timur seperti Papua, Maluku, Sulawesi Utara, serta masyarakat suku Batak di Sumatera Utara.Ajaran utama Kristen berpusat pada keyakinan bahwa Yesus Kristus adalah Anak Allah yang lahir ke dunia untuk menyelamatkan umat manusia dari dosa melalui kematian dan kebangkitan-Nya. Umat Kristen percaya kepada Trinitas atau Tritunggal Mahakudus yaitu Allah Bapa, Allah Anak (Yesus Kristus), dan Roh Kudus sebagai tiga pribadi yang bersatu dalam satu Allah.Hari-hari besar Kristen yang dirayakan di Indonesia antara lain Natal pada tanggal 25 Desember yang merayakan kelahiran Yesus Kristus, Paskah yang merayakan kebangkitan Yesus dari kematian, Kenaikan Yesus Kristus yang memperingati naiknya Yesus ke surga, serta Hari Pentakosta yang memperingati turunnya Roh Kudus kepada para murid Yesus. Umat Kristen beribadah di Gereja, umumnya pada hari Minggu sebagai hari yang dikuduskan.", 
+                  images: ["gereja.png", "gereja real.png"], 
+                  audio: "Church Bell Sound Effect.mp3" 
+                },
+                { nama: "Khonghucu", 
+                  sumber: "Credit Gambar by Tree dan Tim Wikipedia",
+                  asal: "Indonesia", 
+                  desc: "Tempat Ibadah : Kelenteng (Litang) Kitab Suci : Si Shu Wu Jing (Kitab Yang Empat dan Lima Klasik) Konghucu atau Konfusianisme adalah agama dan sistem filsafat yang bersumber dari ajaran Kong Hu Cu (Konfusius), seorang filsuf besar yang hidup di Tiongkok pada abad ke-6 hingga ke-5 sebelum Masehi. Di Indonesia, agama Konghucu banyak dianut oleh masyarakat keturunan Tionghoa yang sudah bermukim di Nusantara selama berabad-abad. Konghucu resmi diakui kembali sebagai salah satu dari enam agama yang diakui di Indonesia sejak tahun 2000.Ajaran Konghucu berpusat pada nilai-nilai moral dan etika kehidupan manusia. Lima nilai utama yang diajarkan Konghucu disebut Wu Chang yaitu Ren (cinta kasih dan kemanusiaan), Yi (kebenaran dan keadilan), Li (tata susila dan sopan santun), Zhi (kebijaksanaan), dan Xin (kepercayaan dan kejujuran). Konghucu sangat menekankan pentingnya penghormatan kepada orang tua, leluhur, dan guru sebagai landasan moral kehidupan yang baik.Hari-hari besar Konghucu yang dirayakan antara lain Imlek (Tahun Baru Imlek) yang merupakan perayaan tahun baru dalam kalender lunar Tionghoa dengan tradisi membersihkan rumah, memakai baju baru, dan memberikan angpao (amplop merah berisi uang), Cap Go Meh yang dirayakan 15 hari setelah Imlek sebagai penutup rangkaian perayaan tahun baru, serta Qingming yang merupakan hari penghormatan kepada leluhur dengan membersihkan dan mengunjungi makam keluarga.", 
+                  images: ["klenteng.png", "klenteng real.png"], 
+                  audio: "Lonceng Klenteng.mp3" 
+                },
+                { nama: "Hindu", 
+                  sumber: "Credit Gambar by Aria Bimas dan The Jakarta Post",
+                  asal: "Indonesia", 
+                  desc: "Tempat Ibadah : Pura Kitab Suci : Weda (Veda) Hindu adalah salah satu agama tertua di dunia yang masuk ke Indonesia jauh sebelum agama-agama lainnya, diperkirakan sudah ada sejak abad ke-1 Masehi. Agama Hindu dibawa ke Nusantara oleh para brahmana dan pedagang dari India melalui jalur perdagangan. Pengaruh Hindu sangat kuat dalam membentuk peradaban dan kebudayaan Indonesia kuno, terbukti dari berdirinya kerajaan-kerajaan Hindu besar seperti Kutai, Majapahit, dan Tarumanegara. Saat ini Hindu paling banyak dianut oleh masyarakat Bali sehingga Bali dikenal sebagai Pulau Dewata.Agama Hindu mengajarkan keyakinan kepada Brahman (Tuhan Yang Maha Esa) yang memanifestasikan dirinya dalam bentuk Trimurti yaitu tiga dewa utama yang terdiri dari Brahma sebagai dewa pencipta, Wisnu sebagai dewa pemelihara, dan Siwa sebagai dewa pelebur. Konsep utama dalam Hindu antara lain Dharma (kebenaran dan kewajiban), Karma (hukum sebab-akibat dari perbuatan), dan Moksha (pembebasan jiwa dari lingkaran kelahiran kembali). Hari-hari besar Hindu yang dirayakan antara lain Nyepi (Tahun Baru Saka) yang merupakan hari sunyi dan hening total selama 24 jam di Bali di mana tidak ada aktivitas apapun, Galungan yang merayakan kemenangan Dharma (kebaikan) atas Adharma (kejahatan), Kuningan yang merupakan puncak perayaan Galungan, dan Saraswati yang merupakan hari pemujaan Dewi Saraswati sebagai dewi ilmu pengetahuan.", 
+                  images: ["pura.png", "pura real.png"], 
+                  audio: "Suara Genta.mp3" 
+                },
+                { nama: "Buddha",
+                  sumber: "Credit Gambar by Shibab Uddin dan Mugen",
+                  asal: "Indonesia", 
+                  desc: "Tempat Ibadah : Vihara Kitab Suci : Tripitaka Buddha adalah agama yang bersumber dari ajaran Siddhartha Gautama yang hidup di India sekitar abad ke-5 sebelum Masehi. Siddhartha Gautama yang kemudian dikenal sebagai Sang Buddha (Yang Tercerahkan) mencapai pencerahan spiritual setelah bertapa di bawah pohon Bodhi di Bodh Gaya, India. Agama Buddha masuk ke Indonesia diperkirakan pada abad ke-2 Masehi dan pernah menjadi agama yang sangat berpengaruh pada masa kejayaan Kerajaan Sriwijaya dan Sailendra, terbukti dari pembangunan Candi Borobudur yang merupakan candi Buddha terbesar di dunia.Inti ajaran Buddha terdapat pada Empat Kebenaran Mulia yaitu hidup adalah penderitaan (dukkha), penderitaan disebabkan oleh nafsu dan keinginan, penderitaan dapat dihentikan, dan terdapat jalan untuk menghentikan penderitaan yang disebut Jalan Mulia Berunsur Delapan. Jalan tersebut meliputi pandangan benar, pikiran benar, ucapan benar, perbuatan benar, mata pencaharian benar, daya upaya benar, perhatian benar, dan konsentrasi benar. Hari-hari besar Buddha yang dirayakan di Indonesia antara lain Waisak yang merupakan hari paling suci dalam agama Buddha karena memperingati tiga peristiwa agung sekaligus yaitu kelahiran, pencerahan, dan wafatnya Sang Buddha Gautama, Asadha yang memperingati khotbah pertama Sang Buddha di Taman Rusa Isipathana, serta Kathina yang merupakan upacara persembahan jubah dan kebutuhan para bhikkhu (biksu) oleh umat Buddha sebagai bentuk dana dan penghormatan.", 
+                  images: ["vihara2.png", "vihara.png"], 
+                  audio: "Gong Sound.mp3" 
+                }
         ]
     };
 
@@ -1114,27 +1242,42 @@
             }
         }
 
-        // Fungsi Menampilkan Halaman Detail Materi
+       
+        // Setup Audio Background
+        const btnMusic = document.getElementById('musicToggle');
+        const bgMusic = document.getElementById('bgMusic');
+        let isBgmPlaying = false;
+
         function showMateriDetail(category, index) {
-            const item = dataMateri[category][index];
-            const btnId = `btn-play-detail-${category}-${index}`;
-            
-            document.getElementById('detailTitle').innerText = item.nama;
-            document.getElementById('detailAsal').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${item.asal}`;
-            document.getElementById('detailDesc').innerText = item.desc;
+    console.log("SENSOR: Fungsi detail berhasil dipanggil!");
+    const item = dataMateri[category][index];
 
-            // Setup Carousel (Slider)
-            const indicatorsContainer = document.getElementById('detailCarouselIndicators');
-            const innerContainer = document.getElementById('detailCarouselInner');
-            
-            indicatorsContainer.innerHTML = '';
-            innerContainer.innerHTML = '';
+    // 1. Mengisi data teks detail materi (Sudah bersih dari typo!)
+    document.getElementById('detailTitle').innerText = item.nama;
+    document.getElementById('detailAsal').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${item.asal}`;
+    document.getElementById('detailDesc').innerText = item.desc;
+    document.getElementById('detailCredit').innerHTML = `<i class="fas fa-camera"></i> Sumber: ${item.sumber || '-'}`;
 
+    // 2. Membuka halaman detail materi
+    document.getElementById('materiSection').classList.remove('active');
+    document.getElementById('materiDetailSection').classList.add('active');
+
+    // 3. Menyiapkan Carousel (Slider Gambar)
+    const indicatorsContainer = document.getElementById('detailCarouselIndicators');
+    const innerContainer = document.getElementById('detailCarouselInner');
+
+    // JARING PENGAMAN 1: Hanya jalankan jika elemen Carousel-nya ada di HTML
+    if (indicatorsContainer && innerContainer) {
+        indicatorsContainer.innerHTML = '';
+        innerContainer.innerHTML = '';
+
+        // JARING PENGAMAN 2: Hanya jalankan slide jika materi memiliki gambar
+        if (item.images && item.images.length > 0) {
             item.images.forEach((imgUrl, i) => {
                 const isActive = i === 0 ? 'active' : '';
                 
                 indicatorsContainer.innerHTML += `
-                    <button type="button" data-bs-target="#detailCarousel" data-bs-slide-to="${i}" class="${isActive}" aria-label="Slide ${i+1}"></button>
+                    <button type="button" data-bs-target="#detailCarousel" data-bs-slide-to="${i}" class="${isActive}" aria-current="${isActive ? 'true' : 'false'}" aria-label="Slide ${i + 1}"></button>
                 `;
                 
                 innerContainer.innerHTML += `
@@ -1143,40 +1286,14 @@
                     </div>
                 `;
             });
-
-            // Setup Tombol Media (Audio/Video)
-            const mediaContainer = document.getElementById('detailMedia');
-            mediaContainer.innerHTML = ''; 
-            
-            if (item.audio) {
-                const isCurrentlyPlayingThis = (currentAudioUrl === item.audio && currentMateriAudio && !currentMateriAudio.paused);
-                mediaContainer.innerHTML += `
-                    <button id="detail-play-btn" class="btn ${isCurrentlyPlayingThis ? 'btn-danger' : 'btn-emas-custom'} py-3 px-4 rounded-pill fw-bold fs-5 shadow-sm" onclick="playMateriMusic('${item.audio}', 'detail-play-btn')">
-                        <i class="fas ${isCurrentlyPlayingThis ? 'fa-pause' : 'fa-music'} me-2"></i> ${isCurrentlyPlayingThis ? 'Hentikan Suara' : 'Putar Suara Musik/Lagu'}
-                    </button>
-                `;
-            }
-            if (item.youtube) {
-                // Menampilkan video YouTube langsung di dalam aplikasi (Embedded)
-                mediaContainer.innerHTML += `
-                    <div class="mt-4 w-100">
-                        <h5 class="fw-bold text-danger mb-3 border-bottom pb-2"><i class="fab fa-youtube"></i> Video Pembelajaran</h5>
-                        <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow border border-3 border-danger mb-3">
-                            <iframe src="${item.youtube}" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                        </div>
-                    </div>
-                `;
-            }
-
-            // Tampilkan halaman detail materi
-            showSection('materiDetailSection');
+            // Tampilkan slider jika gambar tersedia
+            document.getElementById('detailCarousel').style.display = 'block';
+        } else {
+            // Sembunyikan area slider jika gambar tidak tersedia agar tidak merusak tampilan
+            document.getElementById('detailCarousel').style.display = 'none';
         }
-
-        // Setup Audio Background
-        const btnMusic = document.getElementById('musicToggle');
-        const bgMusic = document.getElementById('bgMusic');
-        let isBgmPlaying = false;
-        
+    }
+}
         btnMusic.addEventListener('click', () => {
             if(isBgmPlaying) {
                 bgMusic.pause();
