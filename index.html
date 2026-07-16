@@ -1248,15 +1248,26 @@
         const bgMusic = document.getElementById('bgMusic');
         let isBgmPlaying = false;
 
-        function showMateriDetail(category, index) {
+    function showMateriDetail(category, index) {
     console.log("SENSOR: Fungsi detail berhasil dipanggil!");
     const item = dataMateri[category][index];
 
-    // 1. Mengisi data teks detail materi (Sudah bersih dari typo!)
+    // 1. Mengisi data teks detail materi
     document.getElementById('detailTitle').innerText = item.nama;
     document.getElementById('detailAsal').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${item.asal}`;
     document.getElementById('detailDesc').innerText = item.desc;
-    document.getElementById('detailCredit').innerHTML = `<i class="fas fa-camera"></i> Sumber: ${item.sumber || '-'}`;
+
+    // --- KOTAK DETEKTIF OTOMATIS (MUNCUL DI LAYAR DETAIL) ---
+    const debugNamaFile = item.images && item.images.length > 0 ? item.images.join(', ') : 'Tidak ada gambar';
+    const debugVideo = item.youtube || item.video || item.embed || 'Tidak ada link video';
+    document.getElementById('detailCredit').innerHTML = `
+        <div style="background: #fff3cd; color: #856404; padding: 12px; border: 1px solid #ffeeba; border-radius: 8px; margin-bottom: 15px; font-size: 14px; text-align: left;">
+            <strong style="color: #c0392b;">⚠️ KOTAK DETEKTIF:</strong><br>
+            File Gambar: <span style="color: blue; font-family: monospace;">"${debugNamaFile}"</span><br>
+            Link Video YouTube: <span style="color: green; font-family: monospace;">"${debugVideo}"</span>
+        </div>
+        <i class="fas fa-camera"></i> Sumber: ${item.sumber || '-'}
+    `;
 
     // 2. Membuka halaman detail materi
     document.getElementById('materiSection').classList.remove('active');
@@ -1265,33 +1276,151 @@
     // 3. Menyiapkan Carousel (Slider Gambar)
     const indicatorsContainer = document.getElementById('detailCarouselIndicators');
     const innerContainer = document.getElementById('detailCarouselInner');
+    const carouselElement = document.getElementById('detailCarousel');
 
-    // JARING PENGAMAN 1: Hanya jalankan jika elemen Carousel-nya ada di HTML
-    if (indicatorsContainer && innerContainer) {
+    if (indicatorsContainer && innerContainer && carouselElement) {
         indicatorsContainer.innerHTML = '';
         innerContainer.innerHTML = '';
 
-        // JARING PENGAMAN 2: Hanya jalankan slide jika materi memiliki gambar
-        if (item.images && item.images.length > 0) {
+        // Jika ada gambar valid, tampilkan slider gambarnya
+        if (item.images && item.images.length > 0 && item.images[0] !== "") {
             item.images.forEach((imgUrl, i) => {
                 const isActive = i === 0 ? 'active' : '';
-                
                 indicatorsContainer.innerHTML += `
                     <button type="button" data-bs-target="#detailCarousel" data-bs-slide-to="${i}" class="${isActive}" aria-current="${isActive ? 'true' : 'false'}" aria-label="Slide ${i + 1}"></button>
                 `;
-                
                 innerContainer.innerHTML += `
                     <div class="carousel-item ${isActive}">
-                        <img src="${imgUrl}" class="d-block w-100 object-fit-cover" style="height: 450px;" alt="Foto ${item.nama} ${i+1}">
+                        <img src="${imgUrl}" class="d-block w-100" alt="${item.nama}" style="height: 350px; object-fit: cover;">
                     </div>
                 `;
             });
-            // Tampilkan slider jika gambar tersedia
-            document.getElementById('detailCarousel').style.display = 'block';
+            carouselElement.style.display = 'block';
         } else {
-            // Sembunyikan area slider jika gambar tidak tersedia agar tidak merusak tampilan
-            document.getElementById('detailCarousel').style.display = 'none';
+            carouselElement.style.display = 'none';
         }
+    }
+
+    // 4. Menyiapkan Fitur YouTube Embed (Otomatis mendeteksi link video)
+    let videoContainer = document.getElementById('detailVideo') || document.getElementById('videoContainer');
+    
+    // Trik Pintar: Jika elemen HTML video belum ada, kita buat otomatis di atas deskripsi
+    if (!videoContainer) {
+        videoContainer = document.createElement('div');
+        videoContainer.id = 'detailVideo';
+        videoContainer.className = 'container mb-4';
+        const descElement = document.getElementById('detailDesc');
+        if (descElement && descElement.parentNode) {
+            descElement.parentNode.insertBefore(videoContainer, descElement);
+        }
+    }
+
+    const rawVideoUrl = item.youtube || item.video || item.embed;
+    if (rawVideoUrl) {
+        // Otomatis mengubah link youtube biasa (watch?v=) menjadi format embed agar bisa diputar di web
+        let embedUrl = rawVideoUrl;
+        if (embedUrl.includes('watch?v=')) {
+            embedUrl = embedUrl.replace('watch?v=', 'embed/');
+        } else if (embedUrl.includes('youtu.be/')) {
+            embedUrl = embedUrl.replace('youtu.be/', 'youtube.com/embed/');
+        }
+        
+        videoContainer.innerHTML = `
+            <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%; margin-bottom: 20px;">
+                <iframe src="${embedUrl}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"></iframe>
+            </div>
+        `;
+        videoContainer.style.display = 'block';
+    } else {
+        videoContainer.innerHTML = '';
+        videoContainer.style.display = 'none';
+    }
+}function showMateriDetail(category, index) {
+    console.log("SENSOR: Fungsi detail berhasil dipanggil!");
+    const item = dataMateri[category][index];
+
+    // 1. Mengisi data teks detail materi
+    document.getElementById('detailTitle').innerText = item.nama;
+    document.getElementById('detailAsal').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${item.asal}`;
+    document.getElementById('detailDesc').innerText = item.desc;
+
+    // --- KOTAK DETEKTIF OTOMATIS (MUNCUL DI LAYAR DETAIL) ---
+    const debugNamaFile = item.images && item.images.length > 0 ? item.images.join(', ') : 'Tidak ada gambar';
+    const debugVideo = item.youtube || item.video || item.embed || 'Tidak ada link video';
+    document.getElementById('detailCredit').innerHTML = `
+        <div style="background: #fff3cd; color: #856404; padding: 12px; border: 1px solid #ffeeba; border-radius: 8px; margin-bottom: 15px; font-size: 14px; text-align: left;">
+            <strong style="color: #c0392b;">⚠️ KOTAK DETEKTIF:</strong><br>
+            File Gambar: <span style="color: blue; font-family: monospace;">"${debugNamaFile}"</span><br>
+            Link Video YouTube: <span style="color: green; font-family: monospace;">"${debugVideo}"</span>
+        </div>
+        <i class="fas fa-camera"></i> Sumber: ${item.sumber || '-'}
+    `;
+
+    // 2. Membuka halaman detail materi
+    document.getElementById('materiSection').classList.remove('active');
+    document.getElementById('materiDetailSection').classList.add('active');
+
+    // 3. Menyiapkan Carousel (Slider Gambar)
+    const indicatorsContainer = document.getElementById('detailCarouselIndicators');
+    const innerContainer = document.getElementById('detailCarouselInner');
+    const carouselElement = document.getElementById('detailCarousel');
+
+    if (indicatorsContainer && innerContainer && carouselElement) {
+        indicatorsContainer.innerHTML = '';
+        innerContainer.innerHTML = '';
+
+        // Jika ada gambar valid, tampilkan slider gambarnya
+        if (item.images && item.images.length > 0 && item.images[0] !== "") {
+            item.images.forEach((imgUrl, i) => {
+                const isActive = i === 0 ? 'active' : '';
+                indicatorsContainer.innerHTML += `
+                    <button type="button" data-bs-target="#detailCarousel" data-bs-slide-to="${i}" class="${isActive}" aria-current="${isActive ? 'true' : 'false'}" aria-label="Slide ${i + 1}"></button>
+                `;
+                innerContainer.innerHTML += `
+                    <div class="carousel-item ${isActive}">
+                        <img src="${imgUrl}" class="d-block w-100" alt="${item.nama}" style="height: 350px; object-fit: cover;">
+                    </div>
+                `;
+            });
+            carouselElement.style.display = 'block';
+        } else {
+            carouselElement.style.display = 'none';
+        }
+    }
+
+    // 4. Menyiapkan Fitur YouTube Embed (Otomatis mendeteksi link video)
+    let videoContainer = document.getElementById('detailVideo') || document.getElementById('videoContainer');
+    
+    // Trik Pintar: Jika elemen HTML video belum ada, kita buat otomatis di atas deskripsi
+    if (!videoContainer) {
+        videoContainer = document.createElement('div');
+        videoContainer.id = 'detailVideo';
+        videoContainer.className = 'container mb-4';
+        const descElement = document.getElementById('detailDesc');
+        if (descElement && descElement.parentNode) {
+            descElement.parentNode.insertBefore(videoContainer, descElement);
+        }
+    }
+
+    const rawVideoUrl = item.youtube || item.video || item.embed;
+    if (rawVideoUrl) {
+        // Otomatis mengubah link youtube biasa (watch?v=) menjadi format embed agar bisa diputar di web
+        let embedUrl = rawVideoUrl;
+        if (embedUrl.includes('watch?v=')) {
+            embedUrl = embedUrl.replace('watch?v=', 'embed/');
+        } else if (embedUrl.includes('youtu.be/')) {
+            embedUrl = embedUrl.replace('youtu.be/', 'youtube.com/embed/');
+        }
+        
+        videoContainer.innerHTML = `
+            <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%; margin-bottom: 20px;">
+                <iframe src="${embedUrl}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"></iframe>
+            </div>
+        `;
+        videoContainer.style.display = 'block';
+    } else {
+        videoContainer.innerHTML = '';
+        videoContainer.style.display = 'none';
     }
 }
         btnMusic.addEventListener('click', () => {
